@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Ambassadors CBT Ranking Center</title>
+    <meta name="description" content="Computer Based Test system for the Royal Ambassadors of Nigeria Ranking Examinations - Christlife Baptist Association.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="brand">
+            <div class="brand-logo">
+                <!-- Royal Ambassador Official Logo -->
+                <img src="ra_logo.png" alt="Royal Ambassadors Logo" width="75" style="border-radius: 50%; border: 2px solid #E5A93C; object-fit: cover;">
+            </div>
+            <div class="brand-text">
+                <h1>Royal Ambassadors</h1>
+                <p>CBT Ranking Center</p>
+            </div>
+        </div>
+        
+        <div class="header-meta">
+            <div id="live-time" class="time-badge">00:00:00</div>
+            <div id="header-admin-btn" style="display: block;">
+                <button class="btn-secondary" onclick="app.showAdminLogin()">Admin Portal</button>
+            </div>
+            <div id="header-logout-btn" style="display: none;">
+                <button class="btn-secondary" onclick="app.logout()">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+
+        <!-- 1. LOGIN VIEW -->
+        <section id="login-view" class="view-section active">
+            <div class="premium-card">
+                <div class="login-header-group">
+                    <h2 class="login-association">Royal Ambassador Of Christlife Baptist Association</h2>
+                    <p class="login-subtitle">Ranking Examination Portal</p>
+                </div>
+                
+                <form id="login-form" onsubmit="app.handleLogin(event)">
+                    <div class="form-group">
+                        <label for="login-name">Candidate Full Name</label>
+                        <div class="input-container">
+                            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                            <input type="text" id="login-name" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-church">Local Baptist Church</label>
+                        <div class="input-container">
+                            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            <input type="text" id="login-church" class="form-control" placeholder="Enter your local church name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-rank">Advancement Rank</label>
+                        <div class="input-container">
+                            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 4l6.83 11.83H5.17L12 6z"/></svg>
+                            <select id="login-rank" class="form-control" required>
+                                <option value="" disabled selected>-- Select Exam Rank --</option>
+                                <option value="Assistant Intern">Assistant Intern</option>
+                                <option value="Intern">Intern</option>
+                                <option value="Senior Intern">Senior Intern</option>
+                                <option value="Envoy">Envoy</option>
+                                <option value="Special Envoy">Special Envoy</option>
+                                <option value="Senior Envoy">Senior Envoy</option>
+                                <option value="Dean">Dean</option>
+                                <option value="Ambassador">Ambassador</option>
+                                <option value="Ambassador Extraordinary">Ambassador Extraordinary</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password">Exam Access Password</label>
+                        <div class="input-container">
+                            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                            <input type="password" id="login-password" class="form-control" placeholder="Enter exam password" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <span>Access Examination</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#090B14"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                    </button>
+                </form>
+                
+                <div class="admin-login-link">
+                    <a href="#" onclick="app.showAdminLogin()">RANKING OFFICER LOGIN</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ADMIN LOGIN MODAL / VIEW (REUSABLE PANEL) -->
+        <section id="admin-login-view" class="view-section">
+            <div class="premium-card" style="max-width: 450px; margin: 5rem auto;">
+                <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 0.5rem;">Admin Verification</h2>
+                <p class="section-subtitle" style="margin-bottom: 1.5rem;">Access restricted to Association Ranking Officer/Association Director</p>
+                
+                <form id="admin-login-form" onsubmit="app.handleAdminLogin(event)">
+                    <div class="form-group">
+                        <label for="admin-password">Supervisor Security Key</label>
+                        <div class="input-container">
+                            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                            <input type="password" id="admin-password" class="form-control" placeholder="Enter Admin Password" required>
+                        </div>
+                    </div>
+                    
+                    <div class="action-row" style="margin-top: 1.5rem;">
+                        <button type="button" class="btn-secondary" onclick="app.navigateTo('login')">Cancel</button>
+                        <button type="submit" class="btn-primary" style="width: auto;">Verify Credentials</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 3. INSTRUCTIONS VIEW -->
+        <body>
+            <div class="background"></div>
+              <div class="background-logo">
+                <img src="ra_logo.png" alt="Royal Ambassadors Logo" width="100%" style="border-radius: 50%; border: 2px solid #E5A93C; object-fit: cover;">
+                <h1>Welcome to CBT Portal</h1>
+                <button>Start Exam</button>
+            </div>
+        </body>
+        <section id="instructions-view" class="view-section">
+            <div class="premium-card">
+                <h2 class="section-title">Examination Guidelines</h2>
+                <p id="instruction-rank-subtitle" class="section-subtitle">Rank: Assistant Intern Advancement</p>
+                
+                <div class="instructions-grid">
+                    <div class="instruction-metric">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="#E5A93C"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                        <h3>35 Minutes</h3>
+                        <p>Total Duration Available</p>
+                    </div>
+                    <div class="instruction-metric">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="#E5A93C"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                        <h3>50 Questions</h3>
+                        <p>Objective Multiple Choice</p>
+                    </div>
+                </div>
+
+                <div class="instruction-list">
+                    <h3>Important Notice to Candidates:</h3>
+                    <ul>
+                        <li>The system loads 50 completely randomized questions compiled from your rank manual.</li>
+                        <li>The clock starts immediately you click <strong>"Start Examination"</strong> and cannot be paused.</li>
+                        <li>A low-time alert will flash when less than 5 minutes remain on your clock.</li>
+                        <li><strong>Automatic Submission</strong>: Once the 35 minutes countdown reaches zero, the test terminates immediately, answers are auto-saved, and your score is calculated.</li>
+                        <li>Do not refresh the page or exit the browser window during the active exam, as it may result in an immediate blank submission.</li>
+                    </ul>
+                </div>
+
+                <div class="action-row">
+                    <button class="btn-secondary" onclick="app.logout()">Cancel & Exit</button>
+                    <button class="btn-primary" style="width: auto; padding: 0.85rem 2rem;" onclick="app.startExam()">
+                        <span>Start Examination</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#090B14"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. EXAM VIEW -->
+        <section id="exam-view" class="view-section">
+            <div class="exam-layout">
+                <!--Header Section-->
+                <!-- Static Exam Header bar -->
+                <div class="exam-header">
+                    <div class="candidate-badge">
+                        <div id="exam-avatar" class="avatar-badge">RA</div>
+                        <div class="candidate-info">
+                            <h4 id="exam-candidate-name">Candidate Name</h4>
+                            <p id="exam-candidate-meta">Church | Rank</p>
+                        </div>
+                    </div>
+                    
+                    <div id="exam-timer-container" class="exam-timer">
+                        <!-- Clock icon -->
+                        <svg width="18" height="18" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zM12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                        <span id="exam-timer-clock">35:00</span>
+                    </div>
+                </div>
+
+                <!-- Left Sidebar (Question Grid map) -->
+                <aside class="sidebar-panel">
+                    <h3 class="sidebar-title">Question Grid</h3>
+                    <div id="question-nav-grid" class="question-nav-grid">
+                        <!-- Buttons 1 to 50 generated via JS -->
+                    </div>
+                    
+                    <div class="legend-container">
+                        <div class="legend-item">
+                            <div class="legend-color legend-unvisited"></div>
+                            <span>Unvisited</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color legend-current"></div>
+                            <span>Active Question</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color legend-answered"></div>
+                            <span>Answered</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color legend-flagged"></div>
+                            <span>Flagged for Review</span>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Center Panel (Active Question) -->
+                <div class="exam-main-panel">
+                    <div class="active-q-card">
+                        <div class="q-badge-row">
+                            <span id="active-q-index-tag" class="question-number-tag">Question 1 of 50</span>
+                            <button id="flag-btn" class="flag-trigger" onclick="app.toggleFlagActiveQuestion()">
+                                <svg width="18" height="18" viewBox="0 0 24 24"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>
+                                <span id="flag-btn-text">Flag for Review</span>
+                            </button>
+                        </div>
+                        
+                        <h3 id="active-q-text" class="question-text">Loading question text...</h3>
+                        
+                        <div id="active-q-options" class="options-container">
+                            <!-- Dynamic choices generated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Lower control row -->
+                    <div class="exam-controls-row">
+                        <div class="nav-buttons-group">
+                            <button id="prev-btn" class="btn-secondary btn-nav" onclick="app.prevQuestion()">
+                                &larr; Previous
+                            </button>
+                            <button id="next-btn" class="btn-primary btn-nav" style="width: auto;" onclick="app.nextQuestion()">
+                                Next &rarr;
+                            </button>
+                        </div>
+                        
+                        <button class="btn-nav btn-submit-exam" onclick="app.confirmSubmission()">
+                            Submit Examination
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. RESULTS VIEW -->
+        <section id="results-view" class="view-section">
+            <div class="premium-card">
+                <h2 class="section-title" style="margin-bottom: 2rem;">Examination Completed</h2>
+                
+                <div class="results-grid">
+                    
+                    <!-- Sidebar score info -->
+                    <div class="results-stats-card">
+                        <div class="radial-progress-container">
+                            <svg width="150" height="150" class="radial-progress-svg">
+                                <circle cx="75" cy="75" r="70" class="radial-bg"></circle>
+                                <circle cx="75" cy="75" r="70" id="radial-score-bar" class="radial-bar"></circle>
+                            </svg>
+                            <span id="results-score-percent" class="radial-percentage">0%</span>
+                        </div>
+                        
+                        <p class="stats-score-text">
+                            Score: <strong id="results-score-raw">0 / 50</strong>
+                        </p>
+                        
+                        <div id="results-verdict-badge" class="result-badge-verdict pass">
+                            Advanced Successful
+                        </div>
+                    </div>
+
+                    <!-- Interactive Digital Certificate -->
+                    <div class="certificate-preview-container">
+                        <div class="cert-outer-frame" id="print-certificate-area">
+                            <div class="cert-title-org">Royal Ambassadors of Nigeria</div>
+                            <div class="cert-award-line">Certificate of Rank Advancement</div>
+                            <div class="cert-presented">This digital scroll certifies that</div>
+                            <div id="cert-candidate-name" class="cert-name">Candidate Name</div>
+                            <div class="cert-presented">of</div>
+                            <div id="cert-church" style="font-weight: 600; font-size: 1.1rem; color: #fff; margin-bottom: 1rem;">Local Baptist Church</div>
+                            
+                            <p class="cert-desc">
+                                has successfully sat for and passed the official advancement examination at the CBT center of the 
+                                <strong>Christlife Baptist Association</strong>, having advanced to the rank of
+                            </p>
+                            
+                            <h3 id="cert-rank" style="font-family: var(--font-headers); font-size: 1.5rem; color: var(--accent); margin-bottom: 1rem;">ASSISTANT INTERN</h3>
+                            
+                            <div class="cert-details-grid">
+                                <div class="cert-detail-item">
+                                    <p>Date Completed</p>
+                                    <h5 id="cert-date">June 1, 2026</h5>
+                                </div>
+                                <div class="cert-detail-item">
+                                    <div class="cert-stamp">RAN Approved</div>
+                                </div>
+                                <div class="cert-detail-item">
+                                    <p>Exam Score</p>
+                                    <h5 id="cert-score">0 / 50</h5>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cert-actions">
+                            <button class="btn-primary" style="width: auto;" onclick="window.print()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="#090B14"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+                                <span>Print / Save Certificate</span>
+                            </button>
+                            <button class="btn-secondary" onclick="app.logout()">
+                                Return to Homepage
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Detailed Question Review panel -->
+                <h3 class="review-section-title">Test Review (Answers Key)</h3>
+                <div id="review-questions-list" class="review-questions-list">
+                    <!-- Cards showing question, candidate answer, and correct answers -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ADMIN PORTAL VIEW -->
+        <section id="admin-view" class="view-section">
+            <div class="premium-card">
+                <div class="pane-header-row" style="border-bottom: none; margin-bottom: 0;">
+                    <div>
+                        <h2 class="section-title" style="text-align: left; margin-bottom: 0.25rem;">MMU Counselor Board</h2>
+                        <p class="section-subtitle" style="text-align: left; margin-bottom: 0;">Christlife Baptist Association CBT Administration</p>
+                    </div>
+                    <button class="btn-secondary" onclick="app.logout()">Exit Board</button>
+                </div>
+                
+                <div class="admin-layout">
+                    <!-- Left nav sidebar -->
+                    <aside class="admin-nav">
+                        <button id="admin-btn-dashboard" class="admin-nav-btn active" onclick="app.switchAdminTab('dashboard')">
+                            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                            <span>Advancement Log</span>
+                        </button>
+                        <button id="admin-btn-upload" class="admin-nav-btn" onclick="app.switchAdminTab('upload')">
+                            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+                            <span>Upload Questions</span>
+                        </button>
+                        <button id="admin-btn-settings" class="admin-nav-btn" onclick="app.switchAdminTab('settings')">
+                            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                            <span>Control Panels</span>
+                        </button>
+                    </aside>
+
+                    <!-- Main action board -->
+                    <main class="admin-content-panel">
+                        
+                        <!-- TAB A: CANDIDATES LOG -->
+                        <div id="admin-tab-dashboard" class="admin-pane active">
+                            <div class="pane-header-row">
+                                <h3 class="pane-title">Advancement Examination Log</h3>
+                                <button class="btn-primary" style="width: auto; padding: 0.6rem 1.2rem;" onclick="app.downloadScoresCSV()">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#090B14"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                                    <span>Export Score List (CSV)</span>
+                                </button>
+                            </div>
+                            
+                            <div class="admin-stats-grid">
+                                <div class="admin-stat-card">
+                                    <h4>Total Candidates</h4>
+                                    <p id="admin-stat-total">0</p>
+                                </div>
+                                <div class="admin-stat-card">
+                                    <h4>Passed Exams</h4>
+                                    <p id="admin-stat-passed" style="color: var(--success);">0</p>
+                                </div>
+                                <div class="admin-stat-card">
+                                    <h4>Average Performance</h4>
+                                    <p id="admin-stat-avg">0%</p>
+                                </div>
+                                <div class="admin-stat-card">
+                                    <h4>Active Q-Banks</h4>
+                                    <p id="admin-stat-qcount">9</p>
+                                </div>
+                            </div>
+                            
+                            <div class="table-responsive">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Candidate Name</th>
+                                            <th>Local Church</th>
+                                            <th>Target Rank</th>
+                                            <th>Raw Score</th>
+                                            <th>Percentage</th>
+                                            <th>Status</th>
+                                            <th>Date & Time</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="candidate-log-rows">
+                                        <!-- Javascript fills rows dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- TAB B: QUESTIONS UPLOADER -->
+                        <div id="admin-tab-upload" class="admin-pane">
+                            <div class="pane-header-row">
+                                <h3 class="pane-title">Upload Questions In Aiken Format</h3>
+                                <button class="btn-secondary" onclick="app.downloadCurrentQuestionBank()">Download Active Bank</button>
+                            </div>
+                            
+                            <div class="upload-help-card">
+                                <h5>What is Aiken Format?</h5>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+                                    Write questions using standard lines, capital A, B, C, D labels, and a capitalized ANSWER line. Leave a blank line between each question. For example:
+                                </p>
+                                <pre>What is the motto of the Royal Ambassadors?
+A. We are ambassadors for Christ
+B. Be prepared
+C. It is well
+D. Stand up for Jesus
+ANSWER: A</pre>
+                            </div>
+
+                            <form id="admin-upload-form" onsubmit="app.handleQuestionUpload(event)">
+                                <div class="instructions-grid" style="grid-template-columns: repeat(2, 1fr); margin: 0 0 1.5rem 0;">
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label for="upload-target-rank">Target Rank Syllabus</label>
+                                        <select id="upload-target-rank" class="form-control" style="background: rgba(9, 11, 20, 0.9);" required>
+                                            <option value="" disabled selected>-- Choose Target Rank --</option>
+                                            <option value="Assistant Intern">Assistant Intern</option>
+                                            <option value="Intern">Intern</option>
+                                            <option value="Senior Intern">Senior Intern</option>
+                                            <option value="Envoy">Envoy</option>
+                                            <option value="Special Envoy">Special Envoy</option>
+                                            <option value="Senior Envoy">Senior Envoy</option>
+                                            <option value="Dean">Dean</option>
+                                            <option value="Ambassador">Ambassador</option>
+                                            <option value="Ambassador Extraordinary">Ambassador Extraordinary</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label for="upload-mode">Write Mode</label>
+                                        <select id="upload-mode" class="form-control" style="background: rgba(9, 11, 20, 0.9);" required>
+                                            <option value="overwrite">Overwrite Rank Database (Replace Existing)</option>
+                                            <option value="append">Append to Rank Database (Add New)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="uploader-input">Raw Text Area</label>
+                                    <textarea id="uploader-input" class="form-control uploader-textarea" placeholder="Paste your Aiken formatted questions here..." required></textarea>
+                                </div>
+                                
+                                <div class="action-row" style="margin-top: 1.5rem;">
+                                    <span id="uploader-feedback" style="font-size: 0.9rem; align-self: center; font-weight: 500;"></span>
+                                    <button type="submit" class="btn-primary" style="width: auto; padding: 0.85rem 2.5rem;">Upload & Process</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- TAB C: SETTINGS AND UTILITIES -->
+                        <div id="admin-tab-settings" class="admin-pane">
+                            <div class="pane-header-row">
+                                <h3 class="pane-title">Control Panels & Reset Utilities</h3>
+                            </div>
+                            
+                            <div class="instruction-list" style="border-left-color: var(--danger); background: rgba(239, 68, 68, 0.02); margin-bottom: 2rem;">
+                                <h4 style="color: var(--danger);">Danger Zone Actions</h4>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                                    These tools execute high-priority database operations that delete stored cookies, scores, or question banks.
+                                </p>
+                                
+                                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-bottom: 0.75rem;">
+                                        <div>
+                                            <h5 style="color: var(--text-main); font-size: 0.95rem; margin-bottom: 0.2rem;">Clear Candidate Logs</h5>
+                                            <p style="font-size: 0.8rem; color: var(--text-muted);">Permanently wipe the history of all candidate scores and certificates.</p>
+                                        </div>
+                                        <button class="btn-secondary" style="border-color: var(--danger); color: var(--danger);" onclick="app.clearCandidateLogs()">Clear Logs</button>
+                                    </div>
+                                    
+                                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-bottom: 0.75rem;">
+                                        <div>
+                                            <h5 style="color: var(--text-main); font-size: 0.95rem; margin-bottom: 0.2rem;">Reset All Databases to Default</h5>
+                                            <p style="font-size: 0.8rem; color: var(--text-muted);">Wipe all custom uploaded questions and revert back to pre-loaded RAN syllabus questions.</p>
+                                        </div>
+                                        <button class="btn-secondary" style="border-color: var(--danger); color: var(--danger);" onclick="app.resetAllDatabases()">Reset All Databases</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </main>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border-color); background: rgba(9, 11, 20, 0.5); margin-top: auto;">
+        <p>&copy; 2026 Royal Ambassadors of Nigeria - Christlife Baptist Association. All Rights Reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.75rem; color: rgba(229, 169, 60, 0.4);">Designed for Rank Advancement Board</p>
+    </footer>
+
+    <!-- Core Javascript Code -->
+    <script src="app.js"></script>
+</body>
+</html>
